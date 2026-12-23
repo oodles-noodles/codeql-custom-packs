@@ -1,0 +1,15 @@
+# Example configuration for a repository that consumes the packs in this repo.
+# Copy it to .github/codeql/codeql-config.yml in the consuming repository.
+name: "Custom CodeQL config"
+
+# Option A: use the version published to the GitHub Container Registry
+packs:
+  javascript:
+    - oodles-noodles/javascript-custom-queries@~0.0.1
+
+# Option B: load the queries straight from this git repository at a tag/branch/SHA
+# queries:
+#   - uses: oodles-noodles/codeql-custom-packs/javascript/src@v0.0.1
+
+queries:
+  - uses: security-extended

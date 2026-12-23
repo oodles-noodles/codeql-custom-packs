@@ -1,0 +1,35 @@
+name: Test CodeQL packs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CodeQL CLI
+        run: |
+          gh extension install github/gh-codeql
+          gh codeql set-version latest
+          gh codeql version
+
+      - name: Install pack dependencies
+        run: |
+          gh codeql pack install javascript/src
+          gh codeql pack install javascript/test
+
+      - name: Compile queries
+        run: gh codeql query compile --check-only javascript/src
+
+      - name: Run query tests
+        run: gh codeql test run javascript/test

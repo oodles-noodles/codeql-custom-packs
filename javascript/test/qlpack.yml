@@ -1,0 +1,5 @@
+name: oodles-noodles/javascript-custom-queries-tests
+version: 0.0.0
+extractor: javascript
+dependencies:
+  oodles-noodles/javascript-custom-queries: ${workspace}

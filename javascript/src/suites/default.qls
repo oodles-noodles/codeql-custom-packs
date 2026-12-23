@@ -1,0 +1,6 @@
+- description: Default queries for oodles-noodles/javascript-custom-queries
+- queries: .
+- include:
+    kind:
+      - problem
+      - path-problem

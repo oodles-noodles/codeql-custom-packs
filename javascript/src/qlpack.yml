@@ -1,0 +1,7 @@
+name: oodles-noodles/javascript-custom-queries
+version: 0.0.1
+description: Example custom CodeQL queries for JavaScript/TypeScript.
+library: false
+defaultSuiteFile: suites/default.qls
+dependencies:
+  codeql/javascript-all: "*"

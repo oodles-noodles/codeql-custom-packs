@@ -1,0 +1,30 @@
+name: Publish CodeQL packs
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CodeQL CLI
+        run: |
+          gh extension install github/gh-codeql
+          gh codeql set-version latest
+
+      - name: Install pack dependencies
+        run: gh codeql pack install javascript/src
+
+      - name: Publish query pack to GHCR
+        run: gh codeql pack publish javascript/src
